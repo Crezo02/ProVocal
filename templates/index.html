@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProVocal - Call Center Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-name">ProVocal</div>
+            <h1></h1>
+        </header>
+
+        <div class="dashboard">
+            <!-- Agents Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Agents</h2>
+                    <button class="btn btn-primary" onclick="showAddAgentModal()">+ Add Agent</button>
+                </div>
+                <div id="agents-list" class="agents-grid">
+                    <!-- Agents will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Actions Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Call Actions</h2>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-success btn-large" onclick="simulateCall()">
+                        📞 Simulate Incoming Call
+                    </button>
+                </div>
+            </section>
+
+            <!-- Call Queue Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Call Queue <span id="queue-count" class="badge"></span></h2>
+                    <button class="btn btn-secondary" onclick="refreshQueue()">🔄 Refresh</button>
+                </div>
+                <div id="call-queue" class="queue-container">
+                    <!-- Queue items will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Call Logs Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Call Logs</h2>
+                    <button class="btn btn-secondary" onclick="refreshLogs()">🔄 Refresh</button>
+                </div>
+                <div id="call-logs" class="logs-container">
+                    <!-- Call logs will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Add Agent Modal -->
+    <div id="add-agent-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddAgentModal()">&times;</span>
+            <h2>Add New Agent</h2>
+            <form onsubmit="addAgent(event)">
+                <div class="form-group">
+                    <label for="agent-name">Agent Name:</label>
+                    <input type="text" id="agent-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="agent-age">Age:</label>
+                    <input type="number" id="agent-age" name="age" min="18" max="100" placeholder="Enter age">
+                </div>
+                <div class="form-group">
+                    <label for="agent-gender">Gender:</label>
+                    <select id="agent-gender" name="gender">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Agent</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAddAgentModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Agent Info Modal -->
+    <div id="agent-info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAgentInfoModal()">&times;</span>
+            <h2>Agent Information</h2>
+            <div class="info-display">
+                <div class="info-item">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value" id="info-agent-name">N/A</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Agent ID:</span>
+                    <span class="info-value" id="info-agent-id">N/A</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Age:</span>
+                    <span class="info-value" id="info-agent-age">Not set</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Gender:</span>
+                    <span class="info-value" id="info-agent-gender">Not set</span>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeAgentInfoModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
